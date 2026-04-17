@@ -741,10 +741,10 @@ def babel_convert():
     except:
         # sames the run_env does not exsit
         pass
-    babel_location = "../node_modules/@babel/cli/bin/babel.js"
+    babel_location = os.path.join(os.getcwd(), "node_modules/@babel/cli/bin/babel.js")
     babel_cp_dir = os.path.join(options.run_env, 'babel_cp')
     babel_env_dir = os.path.join(options.run_env, 'babel_env')
-    babel_config_dir = "../.babelrc"
+    babel_config_dir = os.path.join(os.getcwd(), ".babelrc")
     if os.path.isdir(options.input_file):
         relative_path = os.path.relpath(options.input_file, options.babel)
         options.input_file = os.path.abspath(os.path.join(babel_env_dir, relative_path))
@@ -784,7 +784,7 @@ def babel_convert():
             os.makedirs(dst, exist_ok=True)
 
     # Handle the TS files and put result into cur dir
-    babel_cmd = f"{babel_location} {babel_cp_dir} --out-dir {babel_env_dir} --extensions .ts,.tsx --config-file {babel_config_dir}"
+    babel_cmd = f"{babel_location} {babel_cp_dir} --out-dir {babel_env_dir} --extensions .js,.jsx,.ts,.tsx --config-file {babel_config_dir}"
     exit_status = os.system(babel_cmd)
 
     if exit_status == 0:
